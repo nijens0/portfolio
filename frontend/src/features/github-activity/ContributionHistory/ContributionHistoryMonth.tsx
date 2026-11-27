@@ -12,7 +12,7 @@ interface ContributionHistoryMonthProps {
 
 const commitsForms = {
     one: 'коммит',
-    few: 'коммитов',
+    few: 'коммита',
     many: 'коммитов',
     other: 'коммита',
     zero: 'коммитов', two: 'коммита'
