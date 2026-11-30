@@ -41,7 +41,7 @@ function ContributionLine({repository, count, totalCount}: ContributionLineProps
         : 0;
 
     return (
-        <div className={'flex gap-3 items-center justify-between text-xs tracking-normal text-text-secondary font-mono'}>
+        <div className={'grid grid-cols-[minmax(0,1fr)_auto_4ch] gap-3 items-center justify-between text-xs tracking-normal text-text-secondary font-mono'}>
             <span className={'break-words'}>{repository}</span>
             <span
                 style={{ '--fill': `${fill}%` } as React.CSSProperties}
@@ -50,7 +50,7 @@ function ContributionLine({repository, count, totalCount}: ContributionLineProps
                     'overflow-hidden shrink-0'
                 )}
             ></span>
-            <span>{count}</span>
+            <span className={'text-right'}>{count}</span>
         </div>
     )
 }
