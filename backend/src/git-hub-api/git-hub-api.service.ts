@@ -51,7 +51,6 @@ export class GitHubApiService {
                     totalPullRequestContributions
                     pullRequestContributionsByRepository {
                         contributions(first: 10) {
-                            totalCount
                             nodes {
                                 pullRequest {
                                     state

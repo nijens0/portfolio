@@ -34,7 +34,6 @@ export type CommitContributions = {
 }
 
 export type PullRequestContributions = {
-    totalCount: number
     nodes: PullRequestNode[]
 }
 
