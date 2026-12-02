@@ -48,9 +48,15 @@ export class GitHubApiService {
                     }
                     totalCommitContributions
                     totalRepositoriesWithContributedCommits
+                    totalPullRequestContributions
                     pullRequestContributionsByRepository {
-                        contributions {
+                        contributions(first: 10) {
                             totalCount
+                            nodes {
+                                pullRequest {
+                                    state
+                                }
+                            }
                         }
                         repository {
                             nameWithOwner
