@@ -146,13 +146,11 @@ export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) 
                         >
                             {`${totalCommits} ${plural(totalCommits, commitsForms)} в ${totalRepos} ${plural(totalRepos, reposForms)}`}
                         </h3>
-                        {Array.from({length: data.commitContributionsByRepository.length}).map((_, i) => {
-                            const cur = data.commitContributionsByRepository[i];
-
+                        {data.commitContributionsByRepository.map((elem, i) => {
                             return (<ContributionLine
                                     key={i}
-                                    repository={cur.repository.nameWithOwner}
-                                    count={cur.contributions.totalCount}
+                                    repository={elem.repository.nameWithOwner}
+                                    count={elem.contributions.totalCount}
                                     totalCount={totalCommits}
                                 />
                             )
@@ -161,11 +159,7 @@ export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) 
                 </div>
                 <div className={'flex gap-3'}>
                     <PullRequestIcon/>
-                    <div className={'flex flex-col gap-5 w-full'}>
-                        <h3 className={headerClass}></h3>
-                        <div className={''}></div>
-                        <div className={''}></div>
-                    </div>
+                    {}
                 </div>
                 <div className={'flex gap-3'}>
                     <RepoIcon/>
