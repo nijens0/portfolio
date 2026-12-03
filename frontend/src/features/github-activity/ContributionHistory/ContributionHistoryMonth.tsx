@@ -1,4 +1,4 @@
-import type { ContributionsHistoryCollection } from "../../../types/github.tsx";
+import type {ContributionsHistoryCollection} from "../../../types/github.tsx";
 import CommitIcon from "../../../assets/icons/commit.svg?react";
 import PullRequestIcon from "../../../assets/icons/pull-request.svg?react";
 import RepoIcon from "../../../assets/icons/repo.svg?react";
@@ -8,6 +8,7 @@ import {PullRequestLine} from "./PullRequestLine.tsx";
 
 interface ContributionHistoryMonthProps {
     data: ContributionsHistoryCollection;
+    date: Date;
 }
 
 const commitsForms = {
@@ -18,13 +19,21 @@ const commitsForms = {
     zero: 'коммитов', two: 'коммита'
 };
 
-const reposForms = {
+const inReposForms = {
     one: 'репозитории',
     few: 'репозиториях',
     many: 'репозиториях',
     other: 'репозиториях',
     zero: 'репозиториев', two: 'репозиториях'
 };
+
+const reposForms = {
+    one: 'репозиторий',
+    few: 'репозитория',
+    many: 'репозиториев',
+    other: 'репозиториев',
+    zero: 'репозиториев', two: 'репозитория'
+}
 
 const pullRequestsForms = {
     one: 'пул-реквест',
@@ -36,9 +45,17 @@ const pullRequestsForms = {
 
 const headerClass = 'text-sm tracking-normal text-text-primary';
 
-const contributionsWrapperClass = 'flex flex-col gap-5 w-full';
+const contributionsWrapperClass = 'flex flex-col gap-3 w-full';
 
-export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) {
+function formatDate(date: Date) {
+
+    const month = date.toLocaleString('ru-RU', {month: 'long'});
+    const year = date.getFullYear();
+
+    return month.slice(0, 1).toUpperCase() + month.slice(1) + " " + year;
+}
+
+export function ContributionHistoryMonth({data, date}: ContributionHistoryMonthProps) {
 
     const totalCommits = data.totalCommitContributions;
     const totalPullRequest = data.totalPullRequestContributions;
@@ -46,15 +63,18 @@ export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) 
 
     return (
         <div className={'flex flex-col gap-4'}>
+            <h3 className={'text-sm tracking-normal text-text-secondary'}>
+                {formatDate(date)}
+            </h3>
             <div className={'flex flex-col gap-5 border-b border-border border-border-hairline pb-4'}>
                 <div className={'flex gap-3'}>
                     <CommitIcon/>
                     <div className={contributionsWrapperClass}>
-                        <h3
+                        <h4
                             className={headerClass}
                         >
-                            {`${totalCommits} ${plural(totalCommits, commitsForms)} в ${totalRepos} ${plural(totalRepos, reposForms)}`}
-                        </h3>
+                            {`${totalCommits} ${plural(totalCommits, commitsForms)} в ${totalRepos} ${plural(totalRepos, inReposForms)}`}
+                        </h4>
                         {data.commitContributionsByRepository.map((elem, i) => {
                             return (
                                 <ContributionLine
@@ -70,26 +90,31 @@ export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) 
                 <div className={'flex gap-3'}>
                     <PullRequestIcon/>
                     <div className={contributionsWrapperClass}>
-                        <h3 className={headerClass}>
+                        <h4 className={headerClass}>
                             {`Открыл ${totalPullRequest} ${plural(totalPullRequest, pullRequestsForms)}`}
-                        </h3>
+                        </h4>
                         {data.pullRequestContributionsByRepository.map((elem, i) => {
-                        return (
-                            <PullRequestLine
-                                key={i}
-                                repository={elem.repository}
-                                contributions={elem.contributions}
-                            />
-                        )
-                    })}
+                            return (
+                                <PullRequestLine
+                                    key={i}
+                                    repository={elem.repository}
+                                    contributions={elem.contributions}
+                                />
+                            )
+                        })}
                     </div>
                 </div>
                 <div className={'flex gap-3'}>
                     <RepoIcon/>
-                    <div className={'flex flex-col gap-5 w-full'}>
-                        <h3 className={headerClass}></h3>
-                        <div className={''}></div>
-                        <div className={''}></div>
+                    <div className={contributionsWrapperClass}>
+                        <h4 className={headerClass}>
+                            {`Создал ${totalRepos} ${plural(totalRepos, reposForms)}`}
+                        </h4>
+                        <span className={'text-xs tracking-normal text-text-secondary'}>
+                            {`${totalCommits} ${plural(totalCommits, commitsForms)} в ${totalRepos} 
+                            ${plural(totalRepos, inReposForms)} · ${totalPullRequest} 
+                            ${plural(totalPullRequest, pullRequestsForms)}`}
+                        </span>
                     </div>
                 </div>
             </div>
