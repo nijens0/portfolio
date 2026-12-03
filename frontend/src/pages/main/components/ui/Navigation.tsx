@@ -25,7 +25,10 @@ export function Navigation({className, vertical}: NavigationProps) {
             <ul className={twMerge('flex text-sm gap-6 leading-none text-text-secondary', vertical && 'flex-col')}>
                 {Array.from(links).map((link, i) => (
                     <li key={i}>
-                        <a href={`#${link.id}`}>
+                        <a
+                            href={`#${link.id}`}
+                            className={'hover:opacity-60 duration-200'}
+                        >
                             {link.label}
                         </a>
                     </li>
