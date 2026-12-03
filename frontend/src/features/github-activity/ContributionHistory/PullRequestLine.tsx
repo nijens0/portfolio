@@ -40,7 +40,7 @@ export function PullRequestLine({repository, contributions}: PullRequestLineProp
     }
 
     return (
-        <div className={'flex flex-wrap gap-2 text-sm tracking-normal text-mono text-text-secondary'}>
+        <div className={'flex flex-wrap gap-2 text-xs tracking-normal font-mono text-text-secondary'}>
             <span>{repository.nameWithOwner}</span>
             <span>·</span>
             <span>
