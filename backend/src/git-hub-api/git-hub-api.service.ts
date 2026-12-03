@@ -74,8 +74,12 @@ export class GitHubApiService implements OnModuleInit, OnModuleDestroy {
     }
 
     getLastUpdatedAt() {
+        const minutesAgo = this.lastUpdatedAt
+            ? Math.floor((Date.now() - this.lastUpdatedAt.getTime()) / 60_000)
+            : null;
+
         return {
-            lastUpdatedAt: this.lastUpdatedAt ? this.lastUpdatedAt.toISOString() : null
+            lastUpdatedAt: minutesAgo
         };
     }
 
