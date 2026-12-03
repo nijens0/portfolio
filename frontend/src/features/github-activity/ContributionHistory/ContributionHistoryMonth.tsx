@@ -61,6 +61,8 @@ const closedForms = {
 
 const headerClass = 'text-sm tracking-normal text-text-primary';
 
+const contributionsWrapperClass = 'flex flex-col gap-5 w-full';
+
 interface ContributionLineProps {
     repository: string;
     count: number;
@@ -133,6 +135,7 @@ function PullRequestLine({repository, contributions}: PullRequestLineProps) {
 export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) {
 
     const totalCommits = data.totalCommitContributions;
+    const totalPullRequest = data.totalPullRequestContributions;
     const totalRepos = data.totalRepositoriesWithContributedCommits;
 
     return (
@@ -140,7 +143,7 @@ export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) 
             <div className={'flex flex-col gap-5 border-b border-border border-border-hairline pb-4'}>
                 <div className={'flex gap-3'}>
                     <CommitIcon/>
-                    <div className={'flex flex-col gap-5 w-full'}>
+                    <div className={contributionsWrapperClass}>
                         <h3
                             className={headerClass}
                         >
@@ -159,7 +162,20 @@ export function ContributionHistoryMonth({data}: ContributionHistoryMonthProps) 
                 </div>
                 <div className={'flex gap-3'}>
                     <PullRequestIcon/>
-                    {}
+                    <div className={contributionsWrapperClass}>
+                        <h3 className={headerClass}>
+                            {`Открыл ${totalPullRequest} ${plural(totalPullRequest, pullRequestsForms)}`}
+                        </h3>
+                        {data.pullRequestContributionsByRepository.map((elem, i) => {
+                        return (
+                            <PullRequestLine
+                                key={i}
+                                repository={elem.repository}
+                                contributions={elem.contributions}
+                            />
+                        )
+                    })}
+                    </div>
                 </div>
                 <div className={'flex gap-3'}>
                     <RepoIcon/>
