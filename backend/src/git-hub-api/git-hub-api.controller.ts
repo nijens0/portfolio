@@ -17,4 +17,9 @@ export class GitHubApiController {
     getContributionHistory(@Query() dto: ContributionHistoryQueryDto) {
         return this.gitHubApiService.getContributionHistory(dto);
     }
+
+    @Get('last-updated')
+    getLastUpdatedAt() {
+        return this.gitHubApiService.getLastUpdatedAt();
+    }
 }

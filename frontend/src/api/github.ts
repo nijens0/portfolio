@@ -12,6 +12,11 @@ export const gitHubContributionHistory = {
         api<ContributionHistoryResponse>(`git-hub-api/contribution-history?from=${from}&to=${to}`)
 }
 
+export const gitHubLastUpdatedAt = {
+    getLastUpdatedAt: () =>
+        api<{ lastUpdatedAt: number | null }>('git-hub-api/last-updated')
+}
+
 export const contributionCalendarQuery = () =>
     queryOptions({
         queryKey: ['github', 'contribution-calendar'],
@@ -22,4 +27,10 @@ export const contributionHistoryQuery = (from: string, to: string) =>
     queryOptions({
         queryKey: ['github', 'contribution-history', from, to],
         queryFn: () => gitHubContributionHistory.getContributionHistory(from, to)
+    })
+
+export const lastUpdatedAtQuery = () =>
+    queryOptions({
+        queryKey: ['github', 'last-updated'],
+        queryFn: () => gitHubLastUpdatedAt.getLastUpdatedAt()
     })
