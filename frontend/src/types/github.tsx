@@ -8,36 +8,48 @@ export type ContributionDay = {
     contributionLevel: ContributionLevel
 }
 
-export type Contributions = {
-    totalCount: number
-}
-
 export type PrimaryLanguage = {
     name: string
 }
 
 export type Repository = {
     nameWithOwner: string
-    primaryLanguage: PrimaryLanguage
+    primaryLanguage?: PrimaryLanguage | null
 }
 
-export type Nodes = {
+export type PullRequest = {
+    state: PullRequestState
+}
+
+export type PullRequestNode = {
+    pullRequest: PullRequest
+}
+
+export type RepositoryNode = {
     repository: Repository
 }
 
+export type CommitContributions = {
+    totalCount: number
+}
+
+export type PullRequestContributions = {
+    nodes: PullRequestNode[]
+}
+
 export type CommitContributionByRepository = {
-    contributions: Contributions
+    contributions: CommitContributions
     repository: Repository
 }
 
 export type PullRequestContributionsByRepository = {
-    contribution: Contributions
+    contributions: PullRequestContributions
     repository: Repository
 }
 
 export type RepositoryContributions = {
     totalCount: number
-    nodes: Nodes
+    nodes: RepositoryNode[]
 }
 
 export type ContributionDays = {
@@ -56,8 +68,9 @@ export type ContributionsCalendarCollection = {
 export type ContributionsHistoryCollection = {
     commitContributionsByRepository: CommitContributionByRepository[]
     totalCommitContributions: number
+    totalPullRequestContributions: number
     totalRepositoriesWithContributedCommits: number
-    pullRequestContributionsByRepository: PullRequestContributionsByRepository
+    pullRequestContributionsByRepository: PullRequestContributionsByRepository[]
     repositoryContributions: RepositoryContributions
 }
 
@@ -78,5 +91,7 @@ export type ContributionHistoryResponse = {
 }
 
 export type ContributionLevel = 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE';
+
+export type PullRequestState = 'OPEN' | 'MERGED' | 'CLOSED';
 
 export const contributionHistorySvgs = [<CommitIcon/>, <PullRequestIcon/>, <RepoIcon/>];
