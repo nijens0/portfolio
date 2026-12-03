@@ -5,6 +5,7 @@ import RepoIcon from "../../../assets/icons/repo.svg?react";
 import {plural} from "../../../types/utility/plural.ts";
 import {ContributionLine} from "./ContributionLine.tsx";
 import {PullRequestLine} from "./PullRequestLine.tsx";
+import {RepoLine} from "./RepoLine.tsx";
 
 interface ContributionHistoryMonthProps {
     data: ContributionsHistoryCollection;
@@ -110,11 +111,18 @@ export function ContributionHistoryMonth({data, date}: ContributionHistoryMonthP
                         <h4 className={headerClass}>
                             {`Создал ${totalRepos} ${plural(totalRepos, reposForms)}`}
                         </h4>
-                        <span className={'text-xs tracking-normal text-text-secondary'}>
-                            {`${totalCommits} ${plural(totalCommits, commitsForms)} в ${totalRepos} 
-                            ${plural(totalRepos, inReposForms)} · ${totalPullRequest} 
-                            ${plural(totalPullRequest, pullRequestsForms)}`}
-                        </span>
+                        {data.repositoryContributions.nodes.map((elem, i) => {
+
+                            const repository = elem.repository;
+
+                            return (
+                                <RepoLine
+                                    key={i}
+                                    nameWithOwner={repository.nameWithOwner}
+                                    primaryLanguage={repository.primaryLanguage ? repository.primaryLanguage.name : ''}
+                                />
+                            )
+                        })}
                     </div>
                 </div>
             </div>
