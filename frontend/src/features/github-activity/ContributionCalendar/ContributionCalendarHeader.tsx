@@ -23,10 +23,10 @@ export function ContributionCalendarHeader(
                 className={'text-md text-text-primary animate-pulse mr-1'}
             >
                 Ещё не знаю
-                </span>
-                <span
-                    className={'text-[15px] leading-[22px] text-text-secondary'}
-                >
+            </span>
+            <span
+                className={'text-[15px] leading-[22px] text-text-secondary'}
+            >
                      сколько за последний месяц
             </span>
             </h2>
@@ -54,14 +54,14 @@ export function ContributionCalendarHeader(
     return (
         <h2 className={'tracking-normal'}>
             <span
-                className={'text-[32px] leading-[32px] text-text-primary'}
+                className={'text-[32px] leading-[32px] text-text-primary mr-2'}
             >
                     {data.totalContributions}
-                </span>
+            </span>
             <span
                 className={'text-[15px] leading-[22px] text-text-secondary'}
             >
-                    <span>{plural(data.totalContributions, contributionForms)}</span>  за последний месяц
+                {plural(data.totalContributions, contributionForms)} за последний год
             </span>
         </h2>
     )
