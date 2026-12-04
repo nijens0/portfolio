@@ -1,7 +1,7 @@
 import {Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit} from "@nestjs/common";
 import {providersTokens} from "../constants";
 import {graphql} from "@octokit/graphql"
-import {ContributionHistoryQueryDto} from "./dto/ContributionHistoryQueryDto";
+import {ContributionQueryDto} from "./dto/ContributionQueryDto";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 

@@ -1,6 +1,6 @@
 import {Controller, Get, Query} from "@nestjs/common";
 import {GitHubApiService} from "./git-hub-api.service";
-import {ContributionHistoryQueryDto} from "./dto/ContributionHistoryQueryDto";
+import {ContributionQueryDto} from "./dto/ContributionQueryDto";
 
 @Controller('git-hub-api')
 export class GitHubApiController {
@@ -14,7 +14,7 @@ export class GitHubApiController {
     }
 
     @Get('contribution-history')
-    getContributionHistory(@Query() dto: ContributionHistoryQueryDto) {
+    getContributionHistory(@Query() dto: ContributionQueryDto) {
         return this.gitHubApiService.getContributionHistory(dto);
     }
 
