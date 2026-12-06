@@ -29,7 +29,7 @@ export function ContributionCalendarFooter({isError}: ContributionCalendarFooter
             >
                 <span>меньше</span>
                 {Array.from({length: colors.length}).map((_, i) => (
-                    <Day className={colors[i]} />
+                    <Day key={i} className={colors[i]} />
                 ))}
                 <span>больше</span>
             </div>
