@@ -14,9 +14,10 @@ interface WrapperProps {
 function Wrapper({children, className}: WrapperProps) {
 
     return (
-        <div className={twMerge('flex flex-col gap-10 my-auto min-w-h-full overflow-y-scroll',
-            'border-l border-border border-border-hairline pl-8 pr-2 min-w-75 h-full', className)}>
-                {children}
+        <div className={twMerge('flex flex-col gap-10 my-auto overflow-y-auto overflow-x-hidden',
+            'xl:border-l max-xl:border-t border-border border-border-hairline xl:pl-8 max-xl:pt-8',
+            'pr-2 xl:min-w-75 w-full min-w-0 h-full', className)}>
+            {children}
         </div>
     )
 }
@@ -25,6 +26,7 @@ export function ContributionHistory() {
 
     const to = new Date().toISOString().slice(0, 10);
     const from = new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString().slice(0, 10);
+    const date = new Date();
 
 
     const {data, isPending, isError, error} = useQuery({
@@ -32,7 +34,6 @@ export function ContributionHistory() {
         select: (res) => res.user.contributionsCollection,
     });
 
-    console.log(data)
 
     if (isPending) {
 
@@ -86,55 +87,46 @@ export function ContributionHistory() {
                 >
                     <strong className={'text-root mr-3'}>[  fail  ]</strong>GitHub не ответил
                 </span>
-                    <p className={'text-sm text-text-secondary text-center max-w-110'}>
-                        Не получилось загрузить историю вкладов. Обычно это проходит
-                        само за пару минут, а сам профиль всегда открыт на GitHub.
-                    </p>
-                    <div className={'flex gap-2 items-center'} role='group' aria-label='Решение проблемы'>
-                        <Button
-                            className={'text-[15px] leading-[20px] text-text-primary px-5 py-1.5 ' +
-                                'border border-border border-border-hairline bg-background-raised ' +
-                                'rounded-lg font-light'}
-                        >
-                            Повторить
-                        </Button>
-                        <a
-                            className={'relative text-[15px] leading-[20px] text-text-secondary ' +
-                                'hover:text-text-primary hover:opacity-100 duration-200 cursor-pointer ' +
-                                'after:absolute after:content-[url("/assets/icons/arrow-up-right.svg")] ' +
-                                'after:left-full after:top-0.25'}
-                            href={'https://github.com/nijens0'}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Открыть профиль
-                        </a>
-                    </div>
-                    <span className={'text-root'}>{error.message}</span>
+                <p className={'text-sm text-text-secondary text-center max-w-110'}>
+                    Не получилось загрузить историю вкладов. Обычно это проходит
+                    само за пару минут, а сам профиль всегда открыт на GitHub.
+                </p>
+                <div className={'flex gap-2 items-center'} role='group' aria-label='Решение проблемы'>
+                    <Button
+                        className={'text-[15px] leading-[20px] text-text-primary px-5 py-1.5 ' +
+                            'border border-border border-border-hairline bg-background-raised ' +
+                            'rounded-lg font-light'}
+                    >
+                        Повторить
+                    </Button>
+                    <a
+                        className={'relative text-[15px] leading-[20px] text-text-secondary ' +
+                            'hover:text-text-primary hover:opacity-100 duration-200 cursor-pointer ' +
+                            'after:absolute after:content-[url("/assets/icons/arrow-up-right.svg")] ' +
+                            'after:left-full after:top-0.25'}
+                        href={'https://github.com/nijens0'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Открыть профиль
+                    </a>
+                </div>
+                <span className={'text-root'}>{error.message}</span>
             </Wrapper>
         )
     }
 
     return (
         <Wrapper>
-            <ContributionHistoryMonth data={data}/>
+            <ContributionHistoryMonth data={data} date={date}/>
+            <Button
+                className={twMerge('border border-border border-border-hairline px-3 py-1.25 ',
+                    'text-sm tracking-normal text-text-secondary rounded-lg self-start')}
+                onClick={() => {
+                }}
+            >
+                Показать ещё
+            </Button>
         </Wrapper>
     )
-}
-
-{/*{!query.isError && (*/
-}
-{/*    <Button*/
-}
-{/*        className={'border border-border border-border-secondary px-3 py-1.25 ' +*/
-}
-{/*            'text-sm tracking-normal text-text-secondary'}*/
-}
-{/*    >*/
-}
-{/*        Показать ещё*/
-}
-{/*    </Button>*/
-}
-{/*)}*/
 }

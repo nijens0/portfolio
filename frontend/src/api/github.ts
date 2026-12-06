@@ -1,11 +1,16 @@
 import {queryOptions} from '@tanstack/react-query'
 import {api} from './client'
-import type {ContributionCalendarResponse, ContributionHistoryResponse} from "../types/github.tsx";
+import type {ContributionCalendarResponse, ContributionHistoryResponse, LastUpdated} from "../types/github.tsx";
 
-export const gitHubContributionCalendar = {
-    getContributionCalendar: () =>
-        api<ContributionCalendarResponse>('git-hub-api/contribution-calendar')
+export const gitHubContributionYearCalendar = {
+    getContributionYearCalendar: () =>
+        api<ContributionCalendarResponse>('git-hub-api/contribution-year-calendar')
 };
+
+export const gitHubContributionHalfYearCalendar = {
+    getContributionHalfYearCalendar: () =>
+        api<ContributionCalendarResponse>('git-hub-api/contribution-half-year-calendar')
+}
 
 export const gitHubContributionHistory = {
     getContributionHistory: (from: string, to: string) =>
@@ -14,14 +19,20 @@ export const gitHubContributionHistory = {
 
 export const gitHubLastUpdatedAt = {
     getLastUpdatedAt: () =>
-        api<{ lastUpdatedAt: number | null }>('git-hub-api/last-updated')
+        api<LastUpdated>('git-hub-api/last-updated')
 }
 
-export const contributionCalendarQuery = () =>
+export const contributionYearCalendarQuery = () =>
     queryOptions({
-        queryKey: ['github', 'contribution-calendar'],
-        queryFn: gitHubContributionCalendar.getContributionCalendar
+        queryKey: ['github', 'contribution-year-calendar'],
+        queryFn: gitHubContributionYearCalendar.getContributionYearCalendar
     });
+
+export const contributionHalfYearCalendarQuery = () =>
+    queryOptions({
+        queryKey: ['github', 'contribution-half-year-calendar'],
+        queryFn: gitHubContributionHalfYearCalendar.getContributionHalfYearCalendar
+    })
 
 export const contributionHistoryQuery = (from: string, to: string) =>
     queryOptions({

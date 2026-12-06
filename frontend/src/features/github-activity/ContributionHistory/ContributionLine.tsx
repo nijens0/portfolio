@@ -22,7 +22,7 @@ export function ContributionLine({repository, count, totalCount}: ContributionLi
                 style={{'--fill': `${fill}%`} as React.CSSProperties}
                 className={twMerge('relative w-16 h-1.5 bg-background-raised rounded-[3px]',
                     'before:absolute before:bg-contribution-3 before:left-0 before:h-full before:w-(--fill)',
-                    'overflow-hidden shrink-0'
+                    'overflow-hidden shrink-0 max-[410px]:hidden'
                 )}
             ></span>
             <span className={'text-right'}>{count}</span>
