@@ -2,6 +2,10 @@ import CommitIcon from "../assets/icons/commit.svg?react";
 import PullRequestIcon from "../assets/icons/pull-request.svg?react";
 import RepoIcon from "../assets/icons/repo.svg?react";
 
+export type LastUpdated = {
+    lastUpdatedAt: number | null
+};
+
 export type ContributionDay = {
     date: string
     contributionCount: number

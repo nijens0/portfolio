@@ -1,6 +1,6 @@
 import {queryOptions} from '@tanstack/react-query'
 import {api} from './client'
-import type {ContributionCalendarResponse, ContributionHistoryResponse} from "../types/github.tsx";
+import type {ContributionCalendarResponse, ContributionHistoryResponse, LastUpdated} from "../types/github.tsx";
 
 export const gitHubContributionCalendar = {
     getContributionCalendar: () =>
@@ -14,7 +14,7 @@ export const gitHubContributionHistory = {
 
 export const gitHubLastUpdatedAt = {
     getLastUpdatedAt: () =>
-        api<{ lastUpdatedAt: number | null }>('git-hub-api/last-updated')
+        api<LastUpdated>('git-hub-api/last-updated')
 }
 
 export const contributionCalendarQuery = () =>
