@@ -6,6 +6,7 @@ import {plural} from "../../../types/utility/plural.ts";
 import {ContributionLine} from "./ContributionLine.tsx";
 import {PullRequestLine} from "./PullRequestLine.tsx";
 import {RepoLine} from "./RepoLine.tsx";
+import {twMerge} from "tailwind-merge";
 
 interface ContributionHistoryMonthProps {
     data: ContributionsHistoryCollection;
@@ -46,7 +47,7 @@ const pullRequestsForms = {
 
 const headerClass = 'text-sm tracking-normal text-text-primary';
 
-const contributionsWrapperClass = 'flex flex-col gap-3 w-full';
+const contributionsWrapperClass = 'flex flex-col gap-3 flex-1 min-w-0';
 
 function formatDate(date: Date) {
 
@@ -67,7 +68,8 @@ export function ContributionHistoryMonth({data, date}: ContributionHistoryMonthP
             <h3 className={'text-sm tracking-normal text-text-secondary'}>
                 {formatDate(date)}
             </h3>
-            <div className={'flex flex-col gap-5 border-b border-border border-border-hairline pb-4'}>
+            <div className={twMerge('flex flex-col max-xl:flex-row max-xl:flex-wrap gap-5',
+                'border-b border-border border-border-hairline pb-4 max-xl:[&>*]:flex-1 max-xl:[&>*]:min-w-[min(240px,100%)]')}>
                 <div className={'flex gap-3'}>
                     <CommitIcon/>
                     <div className={contributionsWrapperClass}>

@@ -41,7 +41,7 @@ export function PullRequestLine({repository, contributions}: PullRequestLineProp
 
     return (
         <div className={'flex flex-wrap gap-2 text-xs tracking-normal font-mono text-text-secondary'}>
-            <span>{repository.nameWithOwner}</span>
+            <span className={'min-w-0'}>{repository.nameWithOwner}</span>
             <span>·</span>
             <span>
                 {[...pullRequestTypes.entries()].map(([state, count]) => {
