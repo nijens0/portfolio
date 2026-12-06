@@ -3,7 +3,10 @@ import {lastUpdatedAtQuery} from "../../api/github.ts";
 
 export function GithubActivityHeader() {
 
-    const {data, isPending, isError} = useQuery(lastUpdatedAtQuery());
+    const {data, isPending, isError} = useQuery({
+        ...lastUpdatedAtQuery(),
+        refetchInterval: 30 * 1000
+    });
 
     if (isPending) {
         return (
