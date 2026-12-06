@@ -2,14 +2,14 @@ import {ContributionCalendar} from "./ContributionCalendar/ContributionCalendar.
 import {ContributionHistory} from "./ContributionHistory/ContributionHistory.tsx";
 import {ContributionCalendarHeader} from "./ContributionCalendar/ContributionCalendarHeader.tsx";
 import {useQuery} from "@tanstack/react-query";
-import {contributionCalendarQuery} from "../../api/github.ts";
+import {contributionYearCalendarQuery} from "../../api/github.ts";
 import {ContributionCalendarFooter} from "./ContributionCalendar/ContributionCalendarFooter.tsx";
 import {twMerge} from "tailwind-merge";
 
 export function GithubCard() {
 
     const query = useQuery({
-        ...contributionCalendarQuery(),
+        ...contributionYearCalendarQuery(),
         select: (res) => res.user.contributionsCollection.contributionCalendar,
     });
 
