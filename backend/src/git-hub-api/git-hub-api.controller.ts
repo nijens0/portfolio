@@ -8,9 +8,14 @@ export class GitHubApiController {
     constructor(private readonly gitHubApiService: GitHubApiService) {
     }
 
-    @Get('contribution-calendar')
-    getContributionCalendar() {
-        return this.gitHubApiService.getContributionCalendar();
+    @Get('contribution-year-calendar')
+    getContributionYearCalendar() {
+        return this.gitHubApiService.getContributionYearCalendar();
+    }
+
+    @Get('contribution-half-year-calendar')
+    getContributionHalfYearCalendar() {
+        return this.gitHubApiService.getContributionHalfYearCalendar();
     }
 
     @Get('contribution-history')
