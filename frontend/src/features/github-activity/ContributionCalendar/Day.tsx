@@ -21,6 +21,8 @@ export function Day(
     return (
         <div
             className={twMerge('group relative size-3 rounded-xs bg-contribution-0',
+                'max-[530px]:size-2.5 max-[480px]:size-2 max-[480px]:rounded-[0.1rem] max-[430px]:size-1.75',
+                'max-[430px]:rounded-[0.0725rem] max-[400px]:size-1.5 max-[365px]:size-1.25 max-[340px]:size-1',
                 className, day && levelClasses[day.contributionLevel])}
         >
             {day && (
