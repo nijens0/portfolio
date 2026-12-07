@@ -1,10 +1,11 @@
-import {useQuery} from "@tanstack/react-query";
+import {useInfiniteQuery} from "@tanstack/react-query";
 import {contributionHistoryQuery} from "../../../api/github.ts";
 import * as React from "react";
 import {contributionHistorySvgs} from "../../../types/github.tsx";
 import {Button} from "../../../components/ui/Button.tsx";
 import {twMerge} from "tailwind-merge";
 import {ContributionHistoryMonth} from "./ContributionHistoryMonth.tsx";
+import {getMonthRange} from "../../../types/utility/getMonthRange.ts";
 
 interface WrapperProps {
     children: React.ReactNode;
@@ -24,14 +25,13 @@ function Wrapper({children, className}: WrapperProps) {
 
 export function ContributionHistory() {
 
-    const to = new Date().toISOString().slice(0, 10);
-    const from = new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString().slice(0, 10);
-    const date = new Date();
-
-
-    const {data, isPending, isError, error} = useQuery({
-        ...contributionHistoryQuery(from, to),
-        select: (res) => res.user.contributionsCollection,
+    const {data, isPending, isError, error, fetchNextPage, isFetchingNextPage, hasNextPage} = useInfiniteQuery({
+        ...contributionHistoryQuery(),
+        select: (res) =>
+            res.pages.map((page, index) => ({
+                collection: page.user.contributionsCollection,
+                date: getMonthRange(res.pageParams[index]).date,
+            }))
     });
 
 
@@ -118,12 +118,21 @@ export function ContributionHistory() {
 
     return (
         <Wrapper>
-            <ContributionHistoryMonth data={data} date={date}/>
+            <div className={'flex flex-col gap-4'}>
+                {data.map(e => <ContributionHistoryMonth data={e.collection} date={e.date} />)}
+            </div>
+            {isFetchingNextPage && (
+                <span
+                    className={'animate-pulse text-md tracking-normal text-text-primary'}
+                >
+                    Загружаю...
+                </span>
+            )}
             <Button
                 className={twMerge('border border-border border-border-hairline px-3 py-1.25 ',
                     'text-sm tracking-normal text-text-secondary rounded-lg self-start')}
-                onClick={() => {
-                }}
+                onClick={fetchNextPage}
+                disabled={!hasNextPage}
             >
                 Показать ещё
             </Button>
