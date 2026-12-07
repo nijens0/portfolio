@@ -91,7 +91,7 @@ export function ContributionHistory() {
                     Не получилось загрузить историю вкладов. Обычно это проходит
                     само за пару минут, а сам профиль всегда открыт на GitHub.
                 </p>
-                <div className={'flex gap-2 items-center'} role='group' aria-label='Решение проблемы'>
+                <div className={'flex max-[400px]:flex-col gap-2 items-center'} role='group' aria-label='Решение проблемы'>
                     <Button
                         className={'text-[15px] leading-[20px] text-text-primary px-5 py-1.5 ' +
                             'border border-border border-border-hairline bg-background-raised ' +
