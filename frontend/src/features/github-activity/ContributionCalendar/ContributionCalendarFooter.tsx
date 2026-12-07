@@ -28,7 +28,7 @@ export function ContributionCalendarFooter({isError}: ContributionCalendarFooter
                 github.com/nijens0
             </a>
             <div
-                className={'flex gap-0.75'}
+                className={'flex items-center gap-0.75'}
             >
                 <span>меньше</span>
                 {Array.from({length: colors.length}).map((_, i) => (
