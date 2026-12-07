@@ -22,7 +22,7 @@ export function GithubCard() {
             'p-6 max-[500px]:p-4')}>
             <div className={'flex flex-col gap-5 w-full grow'}>
                 <ContributionCalendarHeader query={query} isYear={isYearView} />
-                <ContributionCalendar {...query}/>
+                <ContributionCalendar query={query} isYear={isYearView} />
                 <ContributionCalendarFooter isError={query.isError} />
             </div>
             <ContributionHistory />

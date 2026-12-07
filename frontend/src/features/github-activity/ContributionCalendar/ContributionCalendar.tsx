@@ -3,17 +3,22 @@ import type {ContributionCalendar} from "../../../types/github.tsx";
 import {Week} from "./Week.tsx";
 import {Button} from "../../../components/ui/Button.tsx";
 
-type ContributionCalendarProps = UseQueryResult<Pick<ContributionCalendar, 'weeks'>, Error>
+interface ContributionCalendarProps {
+    query: UseQueryResult<Pick<ContributionCalendar, 'weeks'>, Error>;
+    isYear: boolean;
+}
 
 export function ContributionCalendar(
-    {data, isPending, isError, error}: ContributionCalendarProps
+    {query, isYear}: ContributionCalendarProps
 ) {
+
+    const {data, isPending, isError, error} = query;
 
     if (isPending) {
 
         return (
             <div className={'flex gap-0.75'}>
-                {Array.from({length: 52}, (_, i) => (
+                {Array.from({length: isYear ? 52 : 26}, (_, i) => (
                     <Week key={i} />
                 ))}
             </div>
