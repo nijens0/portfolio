@@ -1,6 +1,7 @@
-import {queryOptions} from '@tanstack/react-query'
+import {queryOptions, infiniteQueryOptions} from '@tanstack/react-query'
 import {api} from './client'
 import type {ContributionCalendarResponse, ContributionHistoryResponse, LastUpdated} from "../types/github.tsx";
+import {getMonthRange} from "../types/utility/getMonthRange.ts";
 
 export const gitHubContributionYearCalendar = {
     getContributionYearCalendar: () =>
@@ -34,10 +35,16 @@ export const contributionHalfYearCalendarQuery = () =>
         queryFn: gitHubContributionHalfYearCalendar.getContributionHalfYearCalendar
     })
 
-export const contributionHistoryQuery = (from: string, to: string) =>
-    queryOptions({
-        queryKey: ['github', 'contribution-history', from, to],
-        queryFn: () => gitHubContributionHistory.getContributionHistory(from, to)
+export const contributionHistoryQuery = () =>
+    infiniteQueryOptions({
+        queryKey: ['github', 'contribution-history'],
+        initialPageParam: 0,
+        queryFn: ({pageParam}) => {
+            const {from, to} = getMonthRange(pageParam);
+            return gitHubContributionHistory.getContributionHistory(from, to);
+        },
+        getNextPageParam: (_lastPage, allPages) =>
+            allPages.length <= 12 ? allPages.length : undefined
     })
 
 export const lastUpdatedAtQuery = () =>
