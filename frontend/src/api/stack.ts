@@ -4,7 +4,7 @@ import {queryOptions} from "@tanstack/react-query";
 
 export const stack = {
     getStacks: () =>
-        api<Stack>('stack')
+        api<Stack[]>('stack')
 }
 
 export const getStacksQuery = () =>
