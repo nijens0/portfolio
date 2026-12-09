@@ -8,10 +8,10 @@ interface ToastProps {
 export function Toast({className, message}: ToastProps) {
 
     return (
-        <div className={twMerge('flex gap-3 w-40 text-base tracking-normal text-text-primary px-3 py-1.5',
-            'bg-background-raised rounded-lg', className)}>
-            <h2>Toast</h2>
-            <span>{message}</span>
+        <div className={twMerge('flex flex-col gap-1 w-50 tracking-normal',
+            'bg-background-raised rounded-lg px-3 py-2.5', className)}>
+            <h2 className={'text-base text-text-primary '}>Toast</h2>
+            <span className={'text-sm text-text-muted'}>{message}</span>
         </div>
     )
 }
