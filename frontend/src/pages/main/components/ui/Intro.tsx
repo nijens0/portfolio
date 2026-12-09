@@ -1,6 +1,7 @@
 import {twMerge} from "tailwind-merge";
 import {Button} from "../../../../components/ui/Button.tsx";
 import type {NavId} from "../../../../constatns/navigation.ts";
+import {useToastsStore} from "../../../../stores/useToastsStore.ts";
 
 const projectsId: NavId = 'projects';
 
@@ -9,6 +10,17 @@ interface IntroProps {
 }
 
 export function Intro({className}: IntroProps) {
+
+    const addToast = useToastsStore((state) => state.addToast);
+    const removeToast = useToastsStore((state) => state.removeToast);
+
+    const handleExportJsonClick = () => {
+        const id = window.setTimeout(() => {
+            removeToast(id);
+        }, 3500);
+
+        addToast({ id, message: 'Экспорт в JSON будет реализован в скором будущем' });
+    };
 
     return (
         <section className={twMerge('w-132 max-sm:w-full shrink-0', className)}>
@@ -40,8 +52,7 @@ export function Intro({className}: IntroProps) {
                 <Button
                     className={'bg-background-raised text-[15px] leading-[22px] tracking-normal' +
                         ' text-text-primary px-5 py-2.5 rounded-lg border-border border border-border-hairline'}
-                    onClick={() => {
-                    }}
+                    onClick={handleExportJsonClick}
                 >
                     Экспорт в JSON
                 </Button>
