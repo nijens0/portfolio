@@ -14,7 +14,7 @@ export function Intro({className}: IntroProps) {
                     className={'text-[72px] text-text-primary leading-[74px] tracking-[-0.03em] pb-6 ' +
                         'max-sm:text-[44px] max-sm:leading-[46px] max-sm:pb-4'}
                 >
-                    Программист.
+                    Разработчик.
                 </h1>
                 <p
                     className={'text-lg text-text-secondary tracking-normal ' +
