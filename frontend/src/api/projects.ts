@@ -4,7 +4,7 @@ import {queryOptions} from "@tanstack/react-query";
 
 export const projects = {
     getProjects: (withStack?: boolean) =>
-        api<Project>(`projects${withStack ? 'projects?withStack=true' : 'projects'}`),
+        api<Project[]>(`projects${withStack ? 'projects?withStack=true' : 'projects'}`),
 }
 
 export const getProjectsQuery = (withStack?: boolean) =>
