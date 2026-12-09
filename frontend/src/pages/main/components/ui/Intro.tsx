@@ -1,5 +1,8 @@
 import {twMerge} from "tailwind-merge";
 import {Button} from "../../../../components/ui/Button.tsx";
+import type {NavId} from "../../../../constatns/navigation.ts";
+
+const projectsId: NavId = 'projects';
 
 interface IntroProps {
     className?: string;
@@ -29,6 +32,7 @@ export function Intro({className}: IntroProps) {
                     className={'bg-background-inverse text-[15px] leading-[22px] tracking-normal ' +
                         'text-text-on-inverse px-5 py-2.75 rounded-lg'}
                     onClick={() => {
+                        document.getElementById(projectsId)!.scrollIntoView({ behavior: 'smooth' });
                     }}
                 >
                     Смотреть проекты
