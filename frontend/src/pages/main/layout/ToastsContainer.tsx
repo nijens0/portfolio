@@ -1,10 +1,10 @@
 import {createPortal} from "react-dom";
-import {useToasts} from "../../../stores/useToastsStore.ts";
+import {useToastsStore} from "../../../stores/useToastsStore.ts";
 import {Toast} from "../components/Toast.tsx";
 
 export function ToastsContainer() {
 
-    const toasts = useToasts((state) => state.toasts);
+    const toasts = useToastsStore((state) => state.toasts);
 
     return createPortal(
         <div

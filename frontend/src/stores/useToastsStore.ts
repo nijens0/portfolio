@@ -14,7 +14,7 @@ type Action = {
     removeToast: (id: number) => void;
 }
 
-export const useToasts = create<State & Action>()((set) => ({
+export const useToastsStore = create<State & Action>()((set) => ({
     toasts: [],
     addToast: (toast: Toast) => set((state) => ({ toasts: [...state.toasts, toast] })),
     removeToast: (id: number) => set((state) => ({ toasts: state.toasts.filter(toast => toast.id !== id) })),
