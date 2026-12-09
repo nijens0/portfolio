@@ -42,12 +42,12 @@ export class ProjectService {
             include: { stack_project_cross_ref: { select: { stack: { select: { technology: true } } } } }
         });
 
-        projects.map(({ stack_project_cross_ref, ...project }) => ({
+        const projectsWithStack = projects.map(({ stack_project_cross_ref, ...project }) => ({
             ...project,
             stack: stack_project_cross_ref.map(e => e.stack.technology)
         }));
 
-        return plainToInstance(ReadProjectDto, projects);
+        return plainToInstance(ReadProjectDto, projectsWithStack);
     }
 
     async updateProjectById(id: number, dto: UpdateProjectDto) {
