@@ -1,6 +1,7 @@
 import {Hero} from "../components/Hero.tsx";
 import {GithubActivity} from "../../../features/github-activity/GithubActivity.tsx";
 import {Projects} from "../../../features/projects/Projects.tsx";
+import {Stack} from "../../../features/stack/Stack.tsx";
 
 export function Main() {
 
@@ -9,6 +10,7 @@ export function Main() {
             <Hero />
             <GithubActivity />
             <Projects />
+            <Stack />
         </main>
     )
 }
