@@ -9,4 +9,5 @@ export class ReadProjectDto {
     work_ended?: Date;
     is_featured: boolean;
     git: string;
+    stack?: string[];
 }
