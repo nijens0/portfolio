@@ -1,4 +1,4 @@
-import {Body, Controller, Delete, Get, Param, Patch, Post} from "@nestjs/common";
+import {Body, Controller, Delete, Get, Param, Patch, Post, Query} from "@nestjs/common";
 import {CreateProjectDto} from "./dto/create-project.dto";
 import {ProjectService} from "./project.service"
 import {UpdateProjectDto} from "./dto/update-project.dto";
@@ -17,6 +17,14 @@ export class ProjectController {
     @Get(':id')
     readProject(@Param('id') id: string) {
         return this.service.readProjectById(+id)
+    }
+
+    @Get()
+    readAllProjects(@Query('withStack') withStack: string) {
+        if (withStack === 'true') {
+            return this.service.readAllProjectsWithStack();
+        }
+        return this.service.readAllProjects();
     }
 
     @Patch(':id')

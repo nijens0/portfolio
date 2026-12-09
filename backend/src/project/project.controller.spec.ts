@@ -12,6 +12,8 @@ describe('ProjectController', () => {
     const mockProjectService = {
         createProject: jest.fn(),
         readProjectById: jest.fn(),
+        readAllProjects: jest.fn(),
+        readAllProjectsWithStack: jest.fn(),
         updateProjectById: jest.fn(),
         deleteProjectById: jest.fn(),
         deleteAllProjectMediaById: jest.fn()
@@ -50,6 +52,38 @@ describe('ProjectController', () => {
 
             await expect(controller.createProject(dto)).resolves.toEqual(created);
             expect(service.createProject).toHaveBeenCalledWith(dto);
+        });
+    });
+
+    describe('GET /projects', () => {
+        const projects: ReadProjectDto[] = [
+            {
+                id: 1,
+                name: "Portfolio site",
+                slug: "portfolio",
+                preview_url: "url",
+                description: "fullstack project 'Portfolio site'",
+                work_started: new Date('2026-08-02'),
+                is_featured: false,
+                git: "https://github.com/nijens0"
+            }
+        ];
+
+        it('should get all projects without stack when withStack is not "true"', async () => {
+            service.readAllProjects.mockResolvedValue(projects);
+
+            await expect(controller.readAllProjects(undefined as unknown as string)).resolves.toEqual(projects);
+            expect(service.readAllProjects).toHaveBeenCalledTimes(1);
+            expect(service.readAllProjectsWithStack).not.toHaveBeenCalled();
+        });
+
+        it('should get all projects with stack when withStack is "true"', async () => {
+            const withStack = [{...projects[0], stack: ['React', 'NestJS']}];
+            service.readAllProjectsWithStack.mockResolvedValue(withStack);
+
+            await expect(controller.readAllProjects('true')).resolves.toEqual(withStack);
+            expect(service.readAllProjectsWithStack).toHaveBeenCalledTimes(1);
+            expect(service.readAllProjects).not.toHaveBeenCalled();
         });
     });
 

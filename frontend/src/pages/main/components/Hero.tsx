@@ -5,7 +5,7 @@ export function Hero() {
 
     return (
         <section
-            className={'flex items-center gap-12 py-24 max-sm:px-4 ' +
+            className={'flex items-center gap-12 pt-24 max-sm:px-4 ' +
                 'max-sm:py-10 max-xl:w-full max-lg:flex-col max-lg:w-auto'}
         >
             <Intro />

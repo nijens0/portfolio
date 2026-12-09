@@ -9,7 +9,7 @@ export function Footer() {
         <div
             id={id}
             className={twMerge('flex items-center justify-center xl:gap-188.5 h-17 w-full text-text-muted',
-                'border border-t border-border-primary mt-24')}
+                'border-t border-border-primary mt-24 max-xl:justify-between max-xl:gap-4 px-8')}
         >
             <address className={'text-[13px] leading-[20px] tracking-normal not-italic'}>
                 <span>© 2026 Дмитрий Монголин · </span>

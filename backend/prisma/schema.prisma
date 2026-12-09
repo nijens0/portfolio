@@ -62,6 +62,8 @@ model project_media {
 model stack {
   id                      Int                       @id(map: "pk_stack") @default(autoincrement())
   technology              String                    @unique(map: "uq_stack_technology")
+  is_active               String
+  group_name              stack_group               @default(Other)
   stack_project_cross_ref stack_project_cross_ref[]
 }
 
@@ -78,4 +80,14 @@ enum media_type {
   PHOTO
   VIDEO
   GIF
+}
+
+enum stack_group {
+  Frontend
+  Android
+  Backend
+  ML
+  Desktop
+  DevOps
+  Other
 }

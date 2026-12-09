@@ -31,6 +31,25 @@ export class ProjectService {
         return plainToInstance(ReadProjectDto, project);
     }
 
+    async readAllProjects() {
+        const projects = await this.prisma.project.findMany();
+
+        return plainToInstance(ReadProjectDto, projects);
+    }
+
+    async readAllProjectsWithStack() {
+        const projects = await this.prisma.project.findMany({
+            include: { stack_project_cross_ref: { select: { stack: { select: { technology: true } } } } }
+        });
+
+        const projectsWithStack = projects.map(({ stack_project_cross_ref, ...project }) => ({
+            ...project,
+            stack: stack_project_cross_ref.map(e => e.stack.technology)
+        }));
+
+        return plainToInstance(ReadProjectDto, projectsWithStack);
+    }
+
     async updateProjectById(id: number, dto: UpdateProjectDto) {
         const project = await this.prisma.project.findUnique({ where: { id } });
 

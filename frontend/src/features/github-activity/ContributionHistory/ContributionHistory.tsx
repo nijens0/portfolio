@@ -119,7 +119,8 @@ export function ContributionHistory() {
     return (
         <Wrapper>
             <div className={'flex flex-col gap-4'}>
-                {data.map(e => <ContributionHistoryMonth data={e.collection} date={e.date} />)}
+                {data.map((e, i) => 
+                    <ContributionHistoryMonth key={i} data={e.collection} date={e.date} />)}
             </div>
             {isFetchingNextPage && (
                 <span

@@ -23,6 +23,7 @@ CREATE TABLE stack
 (
     id         SERIAL,
     technology TEXT NOT NULL,
+    is_active  TEXT NOT NULL,
     group_name stack_group NOT NULL DEFAULT('Other'),
 
     CONSTRAINT pk_stack PRIMARY KEY (id),
