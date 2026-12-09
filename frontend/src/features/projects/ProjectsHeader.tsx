@@ -18,7 +18,7 @@ export function ProjectsHeader({count, className}: ProjectsProps) {
 
     return (
         <header
-            className={twMerge('flex items-center justify-between', className)}
+            className={twMerge('flex items-center justify-between mb-4', className)}
         >
             <span className={'text-xl tracking-normal text-text-primary'}>
                 Проекты
