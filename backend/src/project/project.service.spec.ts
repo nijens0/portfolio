@@ -15,6 +15,7 @@ describe('ProjectService', () => {
         project: {
             create: jest.fn(),
             findUnique: jest.fn(),
+            findMany: jest.fn(),
             update: jest.fn(),
             delete: jest.fn(),
             deleteMany: jest.fn(),
@@ -84,6 +85,61 @@ describe('ProjectService', () => {
 
             await expect(service.readProjectById(228)).rejects.toThrow(NotFoundException);
             expect(prisma.project.findUnique).toHaveBeenCalledWith({where: {id: 228}});
+        });
+    });
+
+    describe('readAllProjects', () => {
+        it('should return all projects', async () => {
+            prisma.project.findMany.mockResolvedValue([fakeProject]);
+
+            const result = await service.readAllProjects();
+
+            expect(prisma.project.findMany).toHaveBeenCalledWith();
+            expect(result).toEqual([fakeProject]);
+        });
+
+        it('should return empty array when no projects exist', async () => {
+            prisma.project.findMany.mockResolvedValue([]);
+
+            const result = await service.readAllProjects();
+
+            expect(result).toEqual([]);
+        });
+    });
+
+    describe('readAllProjectsWithStack', () => {
+        it('should return projects with flattened stack array', async () => {
+            prisma.project.findMany.mockResolvedValue([
+                {
+                    ...fakeProject,
+                    stack_project_cross_ref: [
+                        {stack: {technology: 'React'}},
+                        {stack: {technology: 'NestJS'}},
+                    ],
+                },
+            ]);
+
+            const result = await service.readAllProjectsWithStack();
+
+            expect(prisma.project.findMany).toHaveBeenCalledWith({
+                include: {
+                    stack_project_cross_ref: {
+                        select: {
+                            stack: {
+                                select: {
+                                    technology: true,
+                                },
+                            },
+                        },
+                    },
+                },
+            });
+            expect(result).toEqual([
+                {
+                    ...fakeProject,
+                    stack: ['React', 'NestJS'],
+                },
+            ]);
         });
     });
 
