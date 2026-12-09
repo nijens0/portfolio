@@ -31,6 +31,12 @@ export class ProjectService {
         return plainToInstance(ReadProjectDto, project);
     }
 
+    async readAllProjects() {
+        const projects = await this.prisma.project.findMany();
+
+        return plainToInstance(ReadProjectDto, projects);
+    }
+
     async updateProjectById(id: number, dto: UpdateProjectDto) {
         const project = await this.prisma.project.findUnique({ where: { id } });
 

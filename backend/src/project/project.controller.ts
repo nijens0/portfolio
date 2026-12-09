@@ -19,6 +19,11 @@ export class ProjectController {
         return this.service.readProjectById(+id)
     }
 
+    @Get()
+    readAllProjects() {
+        return this.service.readAllProjects();
+    }
+
     @Patch(':id')
     updateProjectById(@Param('id') id: string, dto: UpdateProjectDto) {
         return this.service.updateProjectById(+id, dto)
