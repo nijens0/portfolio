@@ -6,6 +6,7 @@ import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
 import {ReactQueryDevtools} from '@tanstack/react-query-devtools'
+import {ToastsContainer} from "./pages/main/layout/ToastsContainer.tsx";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -20,6 +21,7 @@ createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
         <StrictMode>
             <App/>
+            <ToastsContainer/>
         </StrictMode>
         <ReactQueryDevtools />
     </QueryClientProvider>
